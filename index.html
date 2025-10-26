@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rentap: Penggoncang Dunia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .content-overlay {
+            position: absolute;
+            width: 100%;
+            padding: 40px 60px;
+            max-height: 45vh;
+            overflow-y: auto;
+        }
+
+        .content-overlay.top {
+            top: 80px;
+        }
+
+        .content-overlay.bottom {
+            bottom: 100px;
+        }
+
+        .content-overlay.center {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .content-overlay::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content-overlay::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .content-overlay::-webkit-scrollbar-thumb {
+            background: rgba(255, 215, 0, 0.5);
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #FFD700;
+            font-size: 4.5em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 1), 
+                         0 0 30px rgba(0, 0, 0, 0.9),
+                         -2px -2px 5px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        h2 {
+            color: #FFD700;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 1), 
+                         0 0 25px rgba(0, 0, 0, 0.9),
+                         -2px -2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .subtitle {
+            color: #FFF;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-style: italic;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 1), 
+                         0 0 20px rgba(0, 0, 0, 0.9),
+                         -2px -2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        p {
+            color: #FFF;
+            font-size: 1.5em;
+            line-height: 1.9;
+            margin-bottom: 15px;
+            text-align: justify;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 1), 
+                         0 0 15px rgba(0, 0, 0, 0.9),
+                         -1px -1px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .quote {
+            color: #FFD700;
+            font-style: italic;
+            font-size: 1.7em;
+            margin: 20px 0;
+            padding-left: 20px;
+            border-left: 4px solid #FFD700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 1), 
+                         0 0 20px rgba(0, 0, 0, 0.9);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            background: rgba(255, 215, 0, 0.95);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        button:hover {
+            background: #FFD700;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        button:disabled {
+            background: rgba(128, 128, 128, 0.5);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .page-indicator {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #FFD700;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .nilai-murni {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.6);
+        }
+
+        .nilai-murni h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 1);
+        }
+
+        .nilai-murni ul {
+            color: #FFF;
+            margin-left: 20px;
+        }
+
+        .nilai-murni li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+            font-size: 1.1em;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 1);
+        }
+
+        @media (max-width: 768px) {
+            .content-overlay {
+                padding: 25px 30px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            p {
+                font-size: 1.1em;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-indicator">Halaman <span id="currentPage">1</span> / 7</div>
+
+    <!-- Halaman Muka -->
+    <div class="page active" style="background-image: url('https://i.postimg.cc/q73XgStJ/Generated-Image-October-26-2025-3-31PM.png');">
+        <div class="content-overlay center">
+            <h1>⚔️ RENTAP ⚔️</h1>
+            <div class="subtitle">Penggoncang Dunia</div>
+            <p style="text-align: center; margin: 30px 0; font-size: 1.3em;">
+                <strong>Genre:</strong> Cerita Sejarah / Patriotik<br>
+                <strong>Lokasi:</strong> Saribas & Skrang, Sarawak<br>
+                <strong>Tahun:</strong> Pertengahan Abad ke-19
+            </p>
+            <p style="text-align: center; font-size: 1.5em; color: #FFD700; margin-top: 40px;">
+                "Selagi sungai mengalir di Saribas dan Skrang, semangat Rentap tidak akan padam."
+            </p>
+        </div>
+    </div>
+
+    <!-- Bab 1 -->
+    <div class="page" style="background-image: url('https://i.postimg.cc/vmBtMDy2/Generated-Image-October-26-2025-3-20PM.png');">
+        <div class="content-overlay bottom">
+            <h2>Bab 1: Lahirnya Seorang Pahlawan</h2>
+            <p>Di hulu Sungai Kapuas, lahirlah seorang anak Iban bernama Libau anak Ningkan. Sejak kecil, Libau terkenal dengan keberanian dan semangat juangnya yang tinggi. Apabila dewasa, dia berpindah bersama keluarganya ke Saribas dan Skrang di Sarawak — wilayah yang kaya dengan hutan dan sungai, tempat masyarakat Iban hidup bebas.</p>
+            <p>Dalam satu peperangan, Libau berjaya memenggal kepala musuh dan semenjak itu dia digelar "Rentap", yang dalam bahasa Iban bermaksud "Penggoncang Dunia." Kaum Iban menyanjungnya sebagai Raja Darat atau Raja Ulu, pemimpin berani yang sanggup mempertahankan tanah air mereka.</p>
+            <p class="quote">"Kita orang Iban tidak tunduk pada sesiapa. Inilah bumi kita, inilah darah kita," kata Rentap dengan penuh semangat.</p>
+        </div>
+    </div>
+
+    <!-- Bab 2 -->
+    <div class="page" style="background-image: url('https://i.postimg.cc/RCcfkwtj/Generated-Image-October-26-2025-3-22PM.png');">
+        <div class="content-overlay top">
+            <h2>Bab 2: Tuduhan Lanun yang Menghina</h2>
+            <p>Apabila James Brooke datang memerintah Sarawak, beliau menganggap orang Iban di Sungai Skrang sebagai lanun. Dengan alasan itu, Brooke mengarahkan tenteranya menyerang dan memusnahkan penempatan orang Iban di sepanjang Sungai Skrang.</p>
+            <p>Kampung-kampung dibakar, rumah panjang dimusnahkan, dan ramai yang terbunuh. Tindakan kejam itu membangkitkan kemarahan Rentap.</p>
+            <p class="quote">"Mereka panggil kita lanun? Sedangkan kita cuma pertahankan rumah dan keluarga kita!" jerit Rentap di hadapan pengikutnya.</p>
+            <p>Rakyat yang tertindas mula berkumpul di bawah kepimpinannya. Dari situlah, api penentangan mula menyala.</p>
+        </div>
+    </div>
+
+    <!-- Bab 3 -->
+    <div class="page" style="background-image: url('https://i.postimg.cc/Sxjnx9XK/Generated-Image-October-26-2025-3-24PM.png');">
+        <div class="content-overlay bottom">
+            <h2>Bab 3: Adat yang Dicemari</h2>
+            <p>Selain menyerang kampung, Brooke turut mengganggu adat dan kepercayaan masyarakat Iban. Kerajaan Brooke mengharamkan amalan mengayau — pemburuan kepala yang bagi orang Iban, melambangkan keberanian dan semangat juang.</p>
+            <p>Bagi Rentap dan bangsanya, tindakan Brooke ini adalah penghinaan terhadap adat dan warisan nenek moyang.</p>
+            <p class="quote">"Mereka mahu hapuskan adat kita, maka mereka mahu hapuskan jiwa kita!" tegas Rentap kepada para pengikutnya.</p>
+            <p>Demi mempertahankan adat dan maruah bangsa Iban, Rentap berjanji untuk melancarkan penentangan terhadap pemerintahan Brooke.</p>
+        </div>
+    </div>
+
+    <!-- Bab 4 -->
+    <div class="page" style="background-image: url('https://i.postimg.cc/CxWxMQT6/Generated-Image-October-26-2025-3-25PM.png');">
+        <div class="content-overlay top">
+            <h2>Bab 4: Kubu dan Kuasa</h2>
+            <p>Untuk mengawal wilayah Iban, Brooke mula membina kubu-kubu pertahanan di seluruh Sarawak. Antaranya ialah Kubu Kuala Sungai Skrang (1850), Kubu di Kanowit (1851), Kubu di Lingga (1852), Fort Lily di Betong (1858), dan Fort Charles di Bakung (1865).</p>
+            <p>Bagi Brooke, kubu ini lambang kuasa. Namun bagi Rentap, kubu itu ialah pencerobohan terhadap tanah orang Iban.</p>
+            <p class="quote">"Kubu mereka bukan benteng keselamatan, tapi rantai penjajahan!" katanya lantang.</p>
+            <p>Rentap melihat pembinaan kubu ini sebagai cabaran terhadap kedudukannya di Sungai Skrang. Maka, beliau mengumpulkan pengikutnya dan melancarkan serangan terhadap kubu Brooke, menandakan bermulanya perjuangan bersenjata menentang penjajahan.</p>
+        </div>
+    </div>
+
+    <!-- Bab 5 -->
+    <div class="page" style="background-image: url('https://i.postimg.cc/FRPtzYdB/Generated-Image-October-26-2025-3-27PM.png');">
+        <div class="content-overlay bottom">
+            <h2>Bab 5: Penggoncang Dunia</h2>
+            <p>Setelah menguasai kawasan pertama Sarawak, James Brooke meluaskan kuasanya ke wilayah orang Iban. Beliau mendapatkan bantuan Syarikat Hindia Timur Inggeris (SHTI) dan tentera laut British untuk menundukkan kawasan pedalaman.</p>
+            <p>Dengan bantuan kapal perang H.M.S Dido yang diketuai oleh Kapten Henry Kepple, Brooke melancarkan serangan ke atas kubu orang Iban di Sungai Padeh, Layar, Rimas, dan Paku. Kubu-kubu Iban dimusnahkan, dan banyak nyawa terkorban.</p>
+            <p>Namun, Rentap tidak gentar. Dari kubu terakhirnya di Bukit Sadok, beliau berjuang hingga titisan darah terakhir. Walaupun akhirnya tewas, nama Rentap kekal dalam sejarah sebagai pahlawan sejati.</p>
+            <p class="quote">"Aku mungkin gugur, tapi bumi ini akan terus bergoncang dengan semangat perjuangan anak Iban," ujar Rentap sebelum ke medan perang.</p>
+        </div>
+    </div>
+
+    <!-- Epilog -->
+    <div class="page" style="background-image: linear-gradient(135deg, #2d5a3d 0%, #4a7c59 100%);">
+        <div class="content-overlay center">
+            <h2 style="text-align: center;">Epilog: Warisan Seorang Wira</h2>
+            <p>Kini, nama Rentap – Penggoncang Dunia terpahat dalam sejarah Sarawak sebagai lambang keberanian, semangat kebebasan, dan maruah bangsa Iban. Beliau bukan sahaja menentang penjajah, tetapi mempertahankan adat, tanah, dan kebebasan bangsanya.</p>
+            <p class="quote" style="border: none; padding: 0; text-align: center;">"Selagi sungai mengalir di Saribas dan Skrang, semangat Rentap tidak akan padam."</p>
+            
+            <div class="nilai-murni">
+                <h3>🌟 Nilai & Pengajaran Cerita</h3>
+                <ul>
+                    <li><strong>Keberanian menentang penjajahan</strong> – Rentap tidak takut kepada kekuatan tentera Brooke.</li>
+                    <li><strong>Menjaga adat dan budaya</strong> – Beliau mempertahankan identiti kaumnya.</li>
+                    <li><strong>Cinta kepada tanah air</strong> – Sanggup berkorban demi kebebasan bangsa.</li>
+                    <li><strong>Semangat juang yang tidak luntur</strong> – Walaupun tewas, semangat perjuangannya terus dikenang.</li>
+                    <li><strong>Kepimpinan sejati</strong> – Rentap menjadi simbol perpaduan dan keteguhan masyarakat Iban.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changePage(-1)">⬅ Sebelum</button>
+        <button id="nextBtn" onclick="changePage(1)">Seterusnya ➡</button>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const totalPages = pages.length;
+
+        function showPage(n) {
+            if (n >= totalPages) {
+                currentPage = totalPages - 1;
+            } else if (n < 0) {
+                currentPage = 0;
+            } else {
+                currentPage = n;
+            }
+
+            pages.forEach((page, index) => {
+                page.classList.remove('active');
+                if (index === currentPage) {
+                    page.classList.add('active');
+                }
+            });
+
+            document.getElementById('currentPage').textContent = currentPage + 1;
+            document.getElementById('prevBtn').disabled = currentPage === 0;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages - 1;
+        }
+
+        function changePage(direction) {
+            showPage(currentPage + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                changePage(-1);
+            } else if (e.key === 'ArrowRight') {
+                changePage(1);
+            }
+        });
+
+        // Initialize
+        showPage(0);
+    </script>
+</body>
+</html>
